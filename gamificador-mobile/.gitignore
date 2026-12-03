@@ -1,0 +1,16 @@
+node_modules/
+.expo/
+dist/
+.env
+.env.local
+android/
+ios/
+
+server/data/
+.env.*
+!.env.example
+.vercel/
+
+*.jks
+*.keystore
+credentials.json

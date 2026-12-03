@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Gamificador de Rotina",
+    "slug": "gamificador-mobile",
+    "version": "3.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.gamificador.rotina"
+    },
+    "ios": {
+      "bundleIdentifier": "com.gamificador.rotina"
+    },
+    "plugins": [
+      "expo-notifications",
+      "expo-secure-store"
+    ]
+  }
+}
