@@ -6,7 +6,7 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://SEU-PROJETO.vercel.app"
+        "EXPO_PUBLIC_API_URL": "https://gamificador-mobile-api.vercel.app"
       }
     }
   }

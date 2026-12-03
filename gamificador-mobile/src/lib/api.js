@@ -1,5 +1,5 @@
 // Serviço HTTP: API mobile autenticada.
-export const BASE_URL = (process.env.EXPO_PUBLIC_API_URL || '').trim().replace(/\/+$/, '');
+export const BASE_URL = 'https://gamificador-mobile-api.vercel.app';
 let simulateFailure = false;
 let token = null;
 export function setToken(value) { token = value; }
@@ -19,11 +19,11 @@ async function request(path, method = 'GET', body) {
             throw { message: 'Resposta inválida do servidor.' };
         return data;
     }
-    catch (e) {
-        if (e instanceof Error || !e?.message)
-            throw { message: 'Falha de comunicação com a API. Verifique a conexão e tente novamente.' };
-        throw e;
-    }
+catch (e) {
+    if (e instanceof Error || !e?.message)
+        throw { message: 'Falha de comunicação com a API. Verifique a conexão e tente novamente.' };
+    throw e;
+}
     finally {
         clearTimeout(timeout);
     }
