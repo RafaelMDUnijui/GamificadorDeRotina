@@ -1,0 +1,9 @@
+import React,{useState} from 'react';
+import {ScrollView,Text,View} from 'react-native';
+import {Button,Feedback,Loading,s} from '../components/ui';
+import {testReminder} from '../lib/reminders';
+export default function Reminders({user,enabled,count,error,onChange,onBack,loaded}){
+ const [busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[localError,setLocalError]=useState('');
+ async function run(fn){if(busy)return;setBusy(true);setNotice('');setLocalError('');try{await fn();}catch(e){setLocalError(e.message||'Não foi possível configurar notificações.');}finally{setBusy(false);}}
+ return <ScrollView contentContainerStyle={s.content}><Button label="‹ Minhas tarefas" kind="ghost" onPress={onBack}/><Text style={s.title}>Lembretes</Text><View style={s.card}><Text style={s.h2}>{enabled?'Lembretes ativados':'Lembretes desativados'}</Text><Text style={s.body}>Receba lembretes no horário das tarefas. Se você escolher dias da semana, o celular respeita esses dias; sem seleção, o lembrete é diário.</Text><Text style={s.muted}>Os próximos 14 dias são agendados (até 59 lembretes), renovados ao abrir o app e atualizar as tarefas. O horário pode variar conforme o sistema e a bateria.</Text><Button label={enabled?'Desativar lembretes':'Ativar lembretes'} kind={enabled?'ghost':'primary'} disabled={busy} onPress={()=>run(async()=>{await onChange(!enabled);})}/>{enabled&&<Text style={s.body}>{loaded?`${count} lembretes agendados neste aparelho.`:'Atualize suas tarefas para agendar lembretes.'}</Text>}<Button label="Testar notificação em 10 segundos" kind="ghost" disabled={!enabled||busy} onPress={()=>run(async()=>{await testReminder(user.id);setNotice('Teste agendado. Minimize o aplicativo para conferir.');})}/>{busy&&<Loading/>}<Feedback error={localError||error} notice={notice}/></View></ScrollView>;
+}

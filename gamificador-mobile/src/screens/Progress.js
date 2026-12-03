@@ -1,0 +1,5 @@
+import React from 'react';
+import { ScrollView, Text, View } from 'react-native';
+import { Button, C, s } from '../components/ui';
+import { progress, streak, bestStreak, UNIT } from '../lib/streak';
+export default function Progress({ tasks, onBack }) { return <ScrollView contentContainerStyle={s.content}><Button label="‹ Minhas tarefas" kind="ghost" onPress={onBack}/><Text style={s.title}>Seu progresso</Text><Text style={s.muted}>Pequenas conquistas fazem a diferença.</Text>{tasks.length === 0 && <Text style={s.muted}>Crie tarefas para acompanhar seu progresso.</Text>}{tasks.map(t => { const p = progress(t); return <View key={t.id} style={s.card}><Text style={s.h2}>{t.name}</Text><Text style={s.muted}>{t.category} · meta de {t.target} por {UNIT[t.frequency]}</Text><View style={{ height: 10, borderRadius: 10, overflow: 'hidden', backgroundColor: C.line }}><View style={{ height: 10, backgroundColor: C.accent, width: `${Math.min(100, p / t.target * 100)}%` }}/></View><Text style={s.body}>{p}/{t.target} no período</Text><Text style={{ color: C.flame, fontWeight: '700' }}>🔥 Sequência: {streak(t)} · Recorde: {bestStreak(t)}</Text></View>; })}</ScrollView>; }

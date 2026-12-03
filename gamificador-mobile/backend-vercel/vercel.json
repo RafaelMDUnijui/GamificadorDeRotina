@@ -1,0 +1,1 @@
+{"framework":null,"buildCommand":"","outputDirectory":"public","rewrites":[{"source":"/health","destination":"/api/handler?route=/health"},{"source":"/api/auth/:action","destination":"/api/handler?route=/api/auth/:action"},{"source":"/api/tasks","destination":"/api/handler?route=/api/tasks"},{"source":"/api/tasks/:id","destination":"/api/handler?route=/api/tasks/:id"}]}

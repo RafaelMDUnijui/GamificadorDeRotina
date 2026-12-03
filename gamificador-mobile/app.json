@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Gamificador de Rotina",
+    "slug": "gamificador-mobile",
+    "version": "3.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0f6f68"
+    },
+    "android": {
+      "package": "com.gamificador.rotina"
+    },
+    "ios": {
+      "bundleIdentifier": "com.gamificador.rotina"
+    },
+    "plugins": [
+      "expo-notifications",
+      "expo-secure-store"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "f575d6f2-9603-433d-b92c-12609b9f4769"
+      }
+    }
+  }
+}
